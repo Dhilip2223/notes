@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Note</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f4f4;
+padding:40px;
+}
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:500px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+button{
+padding:10px 20px;
+background:#25D366;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>My Notes</h2>
+
+<p>
+Write your notes here. Anyone opening this page from WhatsApp can read it.
+</p>
+
+<h3>Visitor Log</h3>
+
+<input type="text" id="name" placeholder="Enter your name">
+<br><br>
+<button onclick="saveVisitor()">Submit</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+function saveVisitor(){
+let name=document.getElementById("name").value;
+
+fetch("https://api.jsonbin.io/v3/b",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+visitor:name,
+time:new Date().toString()
+})
+})
+
+document.getElementById("msg").innerHTML="Thanks! Your visit is recorded.";
+}
+</script>
+
+</body>
+</html>
